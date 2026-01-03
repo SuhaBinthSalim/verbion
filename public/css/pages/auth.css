@@ -1,0 +1,34 @@
+.auth-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0b1c5d, #08113a);
+}
+
+.auth-card {
+  width: 360px;
+  background: transparent;
+  color: white;
+  text-align: center;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  color: white;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 12px;
+  background: rgb(255, 255, 255);
+  color: var(--primary);
+  border-radius: 6px;
+  border: none;
+  color:#08113a
+}

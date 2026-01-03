@@ -1,0 +1,21 @@
+
+<aside class="sidebar">
+  <div class="profile">
+    <img src="/images/user.png" alt="User">
+    <p>User Name</p>
+  </div>
+  <nav class="sidebar-menu">
+    <ul>
+      <li><a href="/profile">Account Overview</a></li>
+      <li><a href="/">My Orders</a></li>
+      <li><a href="/addresses">Manage Address</a></li>
+      <li><a href="/wallet">Wallet</a></li>
+      <li>
+        <!-- Logout usually should be a POST for security, but keeping your GET logic -->
+        <form method="GET" action="/auth/logout">
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </li>
+    </ul>
+  </nav>
+</aside>

@@ -1,0 +1,119 @@
+
+
+
+<div class="admin-layout">
+
+ 
+
+  <div class="admin-content">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <h2>User Management</h2>
+      <p>Manage registered users</p>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="toolbar">
+      <form method="GET" action="/admin/users" class="search-form">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search by name or email"
+          value="<%= search || '' %>"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+
+        <% if (search) { %>
+          <a href="/admin/users" class="btn btn-light">Clear</a>
+        <% } %>
+      </form>
+    </div>
+
+    <!-- USER TABLE -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if (users.length === 0) { %>
+            <tr>
+              <td colspan="6" class="empty">No users found</td>
+            </tr>
+          <% } %>
+
+          <% users.forEach((user, index) => { %>
+            <tr>
+              <!-- FIXED SERIAL NUMBER FOR PAGINATION -->
+              <td><%= (currentPage - 1) * 5 + index + 1 %></td>
+
+              <td><%= user.name %></td>
+              <td><%= user.email %></td>
+
+              <td>
+                <% if (user.status === 'ACTIVE') { %>
+                  <span class="badge badge-success">Active</span>
+                <% } else { %>
+                  <span class="badge badge-danger">Blocked</span>
+                <% } %>
+              </td>
+
+              <td><%= user.createdAt.toDateString() %></td>
+
+              <td>
+                <form
+                  method="POST"
+                  action="/admin/users/block/<%= user._id %>"
+                  style="display:inline;"
+                  onsubmit="return confirm('Are you sure you want to change this user status?')"
+                >
+                  <% if (user.status === 'ACTIVE') { %>
+                    <button class="btn btn-danger">Block</button>
+                  <% } else { %>
+                    <button class="btn btn-success">Unblock</button>
+                  <% } %>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+
+      <% if (currentPage > 1) { %>
+        <a href="/admin/users?page=<%= currentPage - 1 %>&search=<%= search || '' %>">
+          Previous
+        </a>
+      <% } %>
+
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <a
+          href="/admin/users?page=<%= i %>&search=<%= search || '' %>"
+          class="<%= currentPage === i ? 'ACTIVE' : '' %>">
+          <%= i %>
+        </a>
+      <% } %>
+
+      <% if (currentPage < totalPages) { %>
+        <a href="/admin/users?page=<%= currentPage + 1 %>&search=<%= search || '' %>">
+          Next
+        </a>
+      <% } %>
+
+    </div>
+
+  </div>
+</div>
+

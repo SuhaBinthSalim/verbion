@@ -1,0 +1,31 @@
+<form method="POST" action="/profile/edit" class="card">
+
+  <input
+    type="text"
+    name="name"
+    value="<%= user.name %>"
+    placeholder="Full Name"
+    required
+  >
+
+  <input
+    type="text"
+    name="username"
+    value="<%= user.username %>"
+    placeholder="Username"
+    required
+  >
+
+  <input
+    type="text"
+    name="mobile"
+    value="<%= user.mobile %>"
+    placeholder="Mobile Number"
+    required
+  >
+  
+
+  <button type="submit">Update Profile</button>
+</form>
+
+

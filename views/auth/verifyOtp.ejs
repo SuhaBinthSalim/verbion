@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verify OTP</title>
+  <% if (devOtp) { %>
+  <p style="color:red;">DEV OTP: <%= devOtp %></p>
+<% } %>
+
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Verify OTP</h2>
+
+    <form action="/auth/verify-otp" method="POST">
+      <input type="hidden" name="userId" value="<%= userId %>">
+      <input type="text" name="otp" placeholder="Enter OTP" required>
+      <button type="submit">Verify</button>
+    </form>
+
+    <p id="timer"></p>
+
+    <form action="/auth/resend-otp" method="POST">
+      <input type="hidden" name="userId" value="<%= userId %>">
+      <button id="resendBtn" disabled>Resend OTP</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/otpTimer.js"></script>
+
+</body>
+</html>

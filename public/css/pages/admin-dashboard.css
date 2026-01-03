@@ -1,0 +1,41 @@
+.admin-container {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  background: #f4f6fb;
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #0b1c5d, #102a8a);
+  color: white;
+  padding: 20px;
+}
+
+.admin-sidebar a {
+  color: white;
+  display: block;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.admin-sidebar a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.admin-content {
+  padding: 30px;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}

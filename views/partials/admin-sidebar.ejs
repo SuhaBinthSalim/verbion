@@ -1,0 +1,54 @@
+
+
+<% const currentPage = typeof activePage !== 'undefined' ? activePage : ''; %>
+
+<aside class="admin-sidebar">
+
+  <div class="logo">Verbion</div>
+
+  <nav class="menu">
+
+    <a href="/admin/dashboard"
+       class="menu-item <%= currentPage === 'dashboard' ? 'active' : '' %>">
+      Dashboard
+    </a>
+
+    <a href="/admin/products"
+       class="menu-item <%= currentPage === 'products' ? 'active' : '' %>">
+      Product
+    </a>
+
+    <a href="/admin/orders"
+       class="menu-item <%= currentPage === 'orders' ? 'active' : '' %>">
+      Order List
+    </a>
+
+    <a href="/admin/users"
+       class="menu-item <%= currentPage === 'users' ? 'active' : '' %>">
+      Users
+    </a>
+
+    <a href="/admin/sales"
+       class="menu-item <%= currentPage === 'sales' ? 'active' : '' %>">
+      Sales Report
+    </a>
+
+    <a href="/admin/coupons"
+       class="menu-item <%= currentPage === 'coupons' ? 'active' : '' %>">
+      Coupons
+    </a>
+
+  </nav>
+
+  <div class="menu-footer">
+    <a href="/admin/settings"
+       class="menu-item <%= currentPage === 'settings' ? 'active' : '' %>">
+      Settings
+    </a>
+
+    <a href="/admin/logout" class="menu-item logout">
+      Logout
+    </a>
+  </div>
+
+</aside>

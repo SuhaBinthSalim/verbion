@@ -1,0 +1,54 @@
+
+
+<div class="admin-wrapper">
+
+  <!-- SIDEBAR -->
+  
+   
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- HEADER
+<%- include('../partials/header') %> -->
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div>
+          <p>Total Users</p>
+          <h2><%= totalUsers %></h2>
+          <span class="up">↑ Active users</span>
+        </div>
+        <div class="icon">👤</div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Total Sales</p>
+          <h2>$89,000</h2>
+          <span class="down">↓ 4.3% last month</span>
+        </div>
+        <div class="icon">💰</div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Total Orders</p>
+          <h2>10,293</h2>
+          <span class="up">↑ 1.2%</span>
+        </div>
+        <div class="icon">📦</div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="chart-card">
+      <h3>Sales Details</h3>
+      <img src="/images/sample-chart.png" alt="chart" />
+      <!-- later we can replace this with Chart.js -->
+    </div>
+
+  </div>
+</div>
+

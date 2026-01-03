@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= typeof title !== 'undefined' ? title : 'Verbion' %></title>
+
+  <link rel="stylesheet" href="/css/base/reset.css">
+<link rel="stylesheet" href="/css/base/variables.css">
+<link rel="stylesheet" href="/css/pages/admin-dashboard.css">
+  <link rel="stylesheet" href="/css/layouts/sidebar.css">
+ 
+
+  
+
+</head>
+
+<body>
+
+  <div class="admin-container">
+    <aside>
+      <%- include('../partials/admin-sidebar', { user }) %>
+      
+
+    </aside>
+
+    <main class="admin-content">
+      <%- body %>
+    </main>
+  </div>
+
+</body>
+</html>

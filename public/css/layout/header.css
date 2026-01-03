@@ -1,0 +1,52 @@
+.main-header {
+  position: absolute;           /* transparent over hero */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 1000;
+  background: transparent;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0b145c;
+}
+
+/* Center links */
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #0b145c;
+  font-weight: 500;
+}
+
+/* Right actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-login {
+  padding: 8px 18px;
+  background: #0b145c;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <link rel="stylesheet" href="/css/base/reset.css">
+<link rel="stylesheet" href="/css/base/variables.css">
+<link rel="stylesheet" href="/css/pages/user-dashboard.css">
+ <link rel="stylesheet" href="/css/layouts/header.css">
+   <link rel="stylesheet" href="/css/layouts/sidebar.css">
+   <link rel="stylesheet" href="/css/footer.css">
+
+   <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+<title><%= typeof title !== 'undefined' ? title : 'Verbion' %></title>
+
+
+</head>
+
+<body>
+
+  <!-- USER HEADER -->
+  <%- include('../partials/header', { user }) %>
+
+  <div class="dashboard-container">
+    <aside>
+      <%- include('../partials/user-sidebar', { user }) %>
+    </aside>
+
+    <main>
+      <%- body %>
+    </main>
+  </div>
+
+  <!-- USER FOOTER -->
+  <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+
+
+<div class="address-container">
+  <h2>Edit Address</h2>
+
+  <form method="POST" action="/addresses/edit/<%= address._id %>">
+
+    <input type="text" name="fullName" value="<%= address.fullName %>" required>
+
+    <input type="text" name="houseNo" value="<%= address.houseNo %>" required>
+
+    <input type="text" name="district" value="<%= address.district %>" required>
+
+    <input type="text" name="city" value="<%= address.city %>" required>
+
+    <input type="text" name="state" value="<%= address.state %>" required>
+
+    <input type="number" name="pincode" value="<%= address.pincode %>" required>
+
+    <input type="number" name="mobile" value="<%= address.mobile %>" required>
+
+    <input type="number" name="alternateMobile"
+      value="<%= address.alternateMobile || '' %>">
+
+    <input type="text" name="landmark" value="<%= address.landmark || '' %>">
+
+    <select name="addressType">
+      <option value="HOME" <%= address.addressType === 'HOME' ? 'selected' : '' %>>Home</option>
+      <option value="OFFICE" <%= address.addressType === 'OFFICE' ? 'selected' : '' %>>Office</option>
+      <option value="OTHER" <%= address.addressType === 'OTHER' ? 'selected' : '' %>>Other</option>
+    </select>
+
+    <label>
+      <input type="checkbox" name="isDefault" <%= address.isDefault ? 'checked' : '' %>>
+      Set as default
+    </label>
+
+    <button type="submit">Update Address</button>
+  </form>
+</div>
+
+

@@ -1,0 +1,51 @@
+
+
+
+
+<section class="hero">
+  <form class="search-box">
+    <input type="text" placeholder="Search books, authors..." />
+    <button>Search</button>
+  </form>
+</section>
+
+<section>
+  <h2>Our Best Sellers</h2>
+  <div class="grid">
+    <% for(let i = 0; i < 3; i++) { %>
+      <div class="card">
+        <img src="https://covers.openlibrary.org/b/id/10523361-L.jpg" />
+        <h4>Harry Potter</h4>
+        <p class="price">₹599</p>
+        <a class="btn">Add to Cart</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="genres">
+  <h2>Explore Genres</h2>
+  <div class="grid">
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/11153233-L.jpg"><h4>Fiction</h4></div>
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523466-L.jpg"><h4>Non-Fiction</h4></div>
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10909258-L.jpg"><h4>Academic</h4></div>
+    <div class="card"><img src="https://covers.openlibrary.org/b/id/10523361-L.jpg"><h4>Kids</h4></div>
+  </div>
+</section>
+
+<section>
+  <h2>Fresh INKS</h2>
+  <div class="grid">
+    <% for(let i = 0; i < 4; i++) { %>
+      <div class="card">
+        <img src="https://covers.openlibrary.org/b/id/10909258-L.jpg" />
+        <h4>New Release</h4>
+        <p class="price">₹629</p>
+        <a class="btn">Add to Cart</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+
+

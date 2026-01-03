@@ -1,0 +1,71 @@
+.admin-sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0b123f, #0a0f2d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Heading */
+.sidebar-title {
+  font-size: 34px;
+  font-weight: 500;
+  color: #3f2aa0;
+  padding: 20px 0;
+}
+
+/* Center column */
+.sidebar-inner {
+  width: 190px;              /* 🔑 narrow centered column */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+/* Buttons */
+.side-btn {
+  width: 100%;               /* 🔑 full width */
+  background: transparent;
+  border: none;
+  color: #e5e7eb;
+  text-align: center;        /* 🔑 center text */
+  padding: 12px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Hover */
+.side-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Active */
+.side-btn.active {
+  background: white;
+  color: #0b123f;
+  font-weight: 500;
+}
+
+/* Left white indicator */
+.side-btn.active::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: white;
+  border-radius: 2px;
+}
+
+/* Divider line */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  margin: 18px 0;
+}

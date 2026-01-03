@@ -1,0 +1,14 @@
+<form method="POST" action="/profile/email">
+  <h3>Change Email</h3>
+
+  <p>Current email: <b><%= user.email %></b></p>
+
+  <input
+    type="email"
+    name="email"
+    placeholder="New email"
+    required
+  />
+
+  <button type="submit">Send OTP</button>
+</form>

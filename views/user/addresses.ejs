@@ -1,0 +1,82 @@
+
+
+<div class="dashboard">
+
+  
+
+  <div class="content">
+
+    <div class="content-header">
+      <h2>Manage Addresses</h2>
+      <p>Add, edit or delete your addresses</p>
+    </div>
+
+    <% if (addresses.length === 0) { %>
+      <p>No addresses added yet.</p>
+    <% } %>
+
+    <% addresses.forEach(addr => { %>
+      <div class="card">
+
+        <% if (addr.isDefault) { %>
+          <span class="badge">DEFAULT</span>
+        <% } else { %>
+          <form method="POST" action="/addresses/default/<%= addr._id %>">
+            <button type="submit">Set as Default</button>
+          </form>
+        <% } %>
+
+        <h4><%= addr.adresstype %></h4>
+        <p><%= addr.fullname %></p>
+        <p><%= addr.houseNo %></p>
+        <p><%= addr.city %>, <%= addr.state %> - <%= addr.pincode %></p>
+
+        <!-- EDIT -->
+        <a href="/addresses/edit/<%= addr._id %>" class="btn">Edit</a>
+
+        <!-- DELETE (not default) -->
+        <% if (!addr.isDefault) { %>
+          <form method="POST" action="/addresses/delete/<%= addr._id %>"
+            onsubmit= return  confirmDelete()>
+            <button type="submit">Delete</button>
+          </form>
+        <% } %>
+
+      </div>
+    <% }) %>
+
+    <hr>
+
+    <!-- ADD ADDRESS -->
+    <form method="POST" action="/addresses" class="card">
+      <h3>Add New Address</h3>
+
+      <input name="fullName" placeholder="Full Name" required>
+      <input name="houseNo" placeholder="House No / Name" required>
+      <input name="city" placeholder="City" required>
+      <input name="district" placeholder="District" required>
+      <input name="state" placeholder="State" required>
+      <input name="pincode" placeholder="Pincode" required>
+      <input name="mobile" placeholder="Mobile" required>
+      <input name="alternateMobile" placeholder="Alternate Mobile">
+      <input name="landmark" placeholder="Landmark">
+      <select name="adresstype">
+        <option value="HOME">Home</option>
+        <option value="WORK">Work</option>
+      </select>
+
+      <button  type ="submit">Add Address</button>
+    </form>
+
+  </div>
+</div>
+
+</body>
+<script>
+  function confirmDelete() {
+    return confirm("Are you sure you want to delete this address?");
+  }
+</script>
+
+
+
