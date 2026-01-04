@@ -1,0 +1,90 @@
+
+
+<div class="admin-container">
+  <h2>Category Management</h2>
+
+  <!-- Search -->
+
+  <form method="GET" action="/admin/categories" class="search-form">
+    <input
+      type="text"
+      name="search"
+      placeholder="Search category..."
+      value="<%= search %>"
+    />
+    <button type="submit">Search</button>
+    <a href="/admin/categories" class="btn-clear">Clear</a>
+  </form>
+
+  <!-- Add Category -->
+
+  <form method="POST" action="/admin/categories" class="add-form">
+    <input type="text" name="name" placeholder="Category name" required />
+    <input type="text" name="description" placeholder="Description" />
+    <input type="number" name="offer" placeholder="Offer %" min="0" max="90" />
+    <button type="submit">Add Category</button>
+  </form>
+
+  <!-- Category Table -->
+
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+
+        <th>Description</th>
+
+        <th>Offer (%)</th>
+
+        <th>Status</th>|
+
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+  <% if (categories.length === 0) { %>
+    <tr>
+      <td colspan="5">No categories found</td>
+    </tr>
+  <% } %>
+
+  <% categories.forEach(cat => { %>
+    <tr>
+      <td><%= cat.name %></td>
+      <td><%= cat.description || '-' %></td>
+      <td><%= cat.offer %></td>
+      <td><%= cat.isBlocked ? 'Blocked' : 'Active' %></td>
+      <td>
+        <a href="/admin/categories/edit/<%= cat._id %>">Edit</a>
+
+        <form
+          method="POST"
+          action="/admin/categories/toggle/<%= cat._id %>?_method=PATCH"
+          style="display:inline"
+        >
+          <button type="submit">
+            <%= cat.isBlocked ? 'Unblock' : 'Block' %>
+          </button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</tbody>
+
+
+  </table>
+
+  <!-- Pagination -->
+
+  <div class="pagination">
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <a
+        href="/admin/categories?page=<%= i %>&search=<%= search %>"
+        class="<%= i === currentPage ? 'active' : '' %>"
+      >
+        <%= i %>
+      </a>
+    <% } %>
+  </div>
+</div>

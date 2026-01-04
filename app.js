@@ -20,16 +20,20 @@ import session from 'express-session';
 import flash from 'connect-flash';
 import passport from 'passport';
 import { fileURLToPath } from 'url';
+import  methodOverride  from  'method-override';
+
 
 
 import './config/passport.js'; 
 
+
+
+const app = express();
+app.use(methodOverride('_method'));
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import addressRoutes from './routes/addressRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
-
-const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

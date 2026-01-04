@@ -1,4 +1,39 @@
 import  Category from '../models/categoryModel.js';
+
+
+/**
+ * GET – List categories (search + pagination + sort)
+ * URL: /admin/categories
+ */
+export const getCategories = async (req, res) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = 5;
+    const search = req.query.search || "";
+
+    const query = {
+      name: { $regex: search, $options: "i" }
+    };
+
+    const totalCategories = await Category.countDocuments(query);
+
+    const categories = await Category.find(query)
+      .sort({ createdAt: -1 }) // descending
+      .skip((page - 1) * limit)
+      .limit(limit);
+
+    res.render("admin/categories", {
+      categories,
+      currentPage: page,
+      totalPages: Math.ceil(totalCategories / limit),
+      search,
+      layout:'layouts/adminLayout'
+    });
+  } catch (error) {
+    console.error("Get categories error:", error);
+    res.redirect("/admin/dashboard");
+  }
+};
 /**
  * POST – Add category
  * URL: /admin/categories
@@ -41,18 +76,33 @@ export const editCategory = async (req, res) => {
     const { id } = req.params;
     const { name, description, offer } = req.body;
 
+    if (!name || !name.trim()) {
+      return res.redirect('/admin/categories');
+    }
+
+    const exists = await Category.findOne({
+      _id: { $ne: id },
+      name: { $regex: `^${name.trim()}$`, $options: 'i' }
+    });
+
+    if (exists) {
+      console.log('Category already exists');
+      return res.redirect('/admin/categories');
+    }
+
     await Category.findByIdAndUpdate(id, {
       name: name.trim(),
       description,
       offer
     });
 
-    res.redirect("/admin/categories");
+    res.redirect('/admin/categories');
   } catch (error) {
     console.error("Edit category error:", error);
-    res.redirect("/admin/categories");
+    res.redirect('/admin/categories');
   }
 };
+
 
 /**
  * PATCH – Soft delete (block/unblock)
@@ -72,3 +122,21 @@ export const toggleCategoryStatus = async (req, res) => {
     res.redirect("/admin/categories");
   }
 };
+
+export const getEditCategoryPage = async (req, res) => {
+  try {
+    const category = await Category.findById(req.params.id);
+    if (!category) {
+      console.log('cant find  cstegory');
+      return res.redirect('/admin/categories');}
+
+    res.render('admin/edit-category', {
+      category,
+      layout:'layouts/adminLayout'
+    });
+  } catch (error) {
+    console.error(error);
+    res.redirect('/admin/categories');
+  }
+};
+

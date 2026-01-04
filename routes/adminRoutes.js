@@ -7,6 +7,7 @@ import {
   toggleUserStatus,
   adminLogout
 } from '../controllers/adminController.js';
+import {getCategories,addCategory,editCategory,toggleCategoryStatus,getEditCategoryPage} from  '../controllers/categoryController.js';
 
 import isAdminAuth from '../middleware/isAdminAuth.js';
 
@@ -22,5 +23,11 @@ router.get(
 );
 router.post('/users/block/:id',isAdminAuth,toggleUserStatus);
 router.get('/logout',isAdminAuth,adminLogout)
+
+router.get('/categories',isAdminAuth,getCategories);
+router.post('/categories',isAdminAuth,addCategory);
+router.get('/categories/edit/:id',isAdminAuth,getEditCategoryPage)
+router.post('/categories/edit/:id',isAdminAuth,editCategory);
+router.patch('/categories/toggle/:id',isAdminAuth,toggleCategoryStatus);
 
 export default router;

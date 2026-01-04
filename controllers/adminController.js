@@ -2,6 +2,7 @@ import User from '../models/userModel.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
+
 //ADMIN LOGIN
 
 export const adminLogin = async (req, res) => {
@@ -151,4 +152,40 @@ export const adminLogout = (req, res) => {
   });
 
   res.redirect('/admin/login');
+};
+
+import Category from "../models/categoryModel.js";
+
+/**
+ * GET – List categories (search + pagination + sort)
+ * URL: /admin/categories
+ */
+export const getCategories = async (req, res) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = 5;
+    const search = req.query.search || "";
+
+    const query = {
+      name: { $regex: search, $options: "i" }
+    };
+
+    const totalCategories = await Category.countDocuments(query);
+
+    const categories = await Category.find(query)
+      .sort({ createdAt: -1 }) // descending
+      .skip((page - 1) * limit)
+      .limit(limit);
+
+    res.render("admin/categories", {
+      categories,
+      currentPage: page,
+      totalPages: Math.ceil(totalCategories / limit),
+      search,
+      layout:'layouts/adminLayout'
+    });
+  } catch (error) {
+    console.error("Get categories error:", error);
+    res.redirect("/admin/dashboard");
+  }
 };
