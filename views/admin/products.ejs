@@ -1,0 +1,50 @@
+<h2>Products</h2>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Variants</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td>
+
+        <td><%= p.categoryId?.name || 'N/A' %></td>
+
+        <td>
+          <% (variantMap[p._id] || []).forEach(v => { %>
+            <div>
+              <strong><%= v.variant_type %></strong> –
+              ₹<%= v.variant_price %>
+            </div>
+          <% }) %>
+        </td>
+
+        <td><%= p.status || 'ACTIVE' %></td>
+
+        <td>
+          <a href="/admin/products/edit/<%= p._id %>">Edit</a>
+
+          <form
+            action="/admin/products/delete/<%= p._id %>"
+            method="POST"
+            style="display:inline;"
+          >
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<a href="/admin/products/add" class="btn-add-product">
+  + Add Product
+</a>

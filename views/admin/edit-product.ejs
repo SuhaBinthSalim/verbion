@@ -1,0 +1,84 @@
+<form action="/admin/products/edit/<%= product._id %>" method="POST" enctype="multipart/form-data">
+
+  <h2>Edit Product</h2>
+
+  <!-- PRODUCT INFO -->
+  <input type="text" name="name" value="<%= product.name %>" required />
+
+  <textarea name="description"><%= product.description %></textarea>
+
+  <select name="categoryId">
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat._id %>"
+        <%= cat._id.equals(product.categoryId) ? 'selected' : '' %>>
+        <%= cat.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <hr>
+
+  <!-- VARIANTS -->
+  <h3>Variants</h3>
+
+  <% variants.forEach(v => { %>
+    <div class="variant-box">
+      <b><%= v.variant_type %></b>
+
+      <input type="number"
+             class="price"
+             data-id="<%= v._id %>"
+             value="<%= v.variant_price %>"
+             placeholder="Price" />
+
+      <% if (v.variant_type !== 'ebook' && v.variant_type !== 'audio') { %>
+        <input type="number"
+               class="quantity"
+               data-id="<%= v._id %>"
+               value="<%= v.quantity %>"
+               placeholder="Stock" />
+      <% } %>
+    </div>
+  <% }) %>
+
+  <hr>
+
+  <!-- REPLACE IMAGES -->
+  <h4>Replace Images (optional)</h4>
+  <input type="file" name="images" multiple />
+
+  <!-- REPLACE DIGITAL FILES -->
+  <h4>Replace Ebook (optional)</h4>
+  <input type="file" name="ebook" />
+
+  <h4>Replace Audio (optional)</h4>
+  <input type="file" name="audio" />
+
+  <input type="hidden" name="variants" id="variantsInput" />
+
+  <button type="submit">Update Product</button>
+</form>
+
+<script>
+  document.querySelector('form').addEventListener('submit', () => {
+    const variants = [];
+
+    document.querySelectorAll('.variant-box').forEach(box => {
+      const priceInput = box.querySelector('.price');
+      const qtyInput = box.querySelector('.quantity');
+
+      variants.push({
+        id: priceInput.dataset.id,
+        type: box.querySelector('b').innerText,
+        price: priceInput.value,
+        quantity: qtyInput ? qtyInput.value : 0
+      });
+    });
+
+    document.getElementById('variantsInput').value =
+      JSON.stringify(variants);
+  });
+</script>
+
+
+

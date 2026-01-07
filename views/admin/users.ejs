@@ -9,8 +9,8 @@
 
     <!-- HEADER -->
     <div class="page-header">
-      <h2>User Management</h2>
-      <p>Manage registered users</p>
+      <h2>Our  Users </h2>
+  
     </div>
 
     <!-- SEARCH BAR -->
@@ -31,63 +31,62 @@
     </div>
 
     <!-- USER TABLE -->
-    <div class="table-card">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Status</th>
-            <th>Joined</th>
-            <th>Action</th>
-          </tr>
-        </thead>
+<div class="table-card">
+  <table style="border-spacing: 12px 8px;">
+    <thead>
+      <tr>
+        <th style="padding: 12px 16px;">#</th>
+        <th style="padding: 12px 16px;">Name</th>
+        <th style="padding: 12px 16px;">Email</th>
+        <th style="padding: 12px 16px;">Status</th>
+        <th style="padding: 12px 16px;">Joined</th>
+        <th style="padding: 12px 16px;">Action</th>
+      </tr>
+    </thead>
 
-        <tbody>
-          <% if (users.length === 0) { %>
-            <tr>
-              <td colspan="6" class="empty">No users found</td>
-            </tr>
-          <% } %>
+    <tbody>
+      <% if (users.length === 0) { %>
+        <tr>
+          <td colspan="6" class="empty" style="padding: 20px 16px;">No users found</td>
+        </tr>
+      <% } %>
 
-          <% users.forEach((user, index) => { %>
-            <tr>
-              <!-- FIXED SERIAL NUMBER FOR PAGINATION -->
-              <td><%= (currentPage - 1) * 5 + index + 1 %></td>
+      <% users.forEach((user, index) => { %>
+        <tr>
+          <!-- FIXED SERIAL NUMBER FOR PAGINATION -->
+          <td style="padding: 12px 16px;"><%= (currentPage - 1) * 5 + index + 1 %></td>
+          <td style="padding: 12px 16px;"><%= user.name %></td>
+          <td style="padding: 12px 16px;"><%= user.email %></td>
 
-              <td><%= user.name %></td>
-              <td><%= user.email %></td>
+          <td style="padding: 12px 16px;">
+            <% if (user.status === 'ACTIVE') { %>
+              <span class="badge badge-success">Active</span>
+            <% } else { %>
+              <span class="badge badge-danger">Blocked</span>
+            <% } %>
+          </td>
 
-              <td>
-                <% if (user.status === 'ACTIVE') { %>
-                  <span class="badge badge-success">Active</span>
-                <% } else { %>
-                  <span class="badge badge-danger">Blocked</span>
-                <% } %>
-              </td>
+          <td style="padding: 12px 16px;"><%= user.createdAt.toDateString() %></td>
 
-              <td><%= user.createdAt.toDateString() %></td>
-
-              <td>
-                <form
-                  method="POST"
-                  action="/admin/users/block/<%= user._id %>"
-                  style="display:inline;"
-                  onsubmit="return confirm('Are you sure you want to change this user status?')"
-                >
-                  <% if (user.status === 'ACTIVE') { %>
-                    <button class="btn btn-danger">Block</button>
-                  <% } else { %>
-                    <button class="btn btn-success">Unblock</button>
-                  <% } %>
-                </form>
-              </td>
-            </tr>
-          <% }) %>
-        </tbody>
-      </table>
-    </div>
+          <td style="padding: 12px 16px;">
+            <form
+              method="POST"
+              action="/admin/users/block/<%= user._id %>"
+              style="display:inline;"
+              onsubmit="return confirm('Are you sure you want to change this user status?')"
+            >
+              <% if (user.status === 'ACTIVE') { %>
+                <button class="btn btn-danger">Block</button>
+              <% } else { %>
+                <button class="btn btn-success">Unblock</button>
+              <% } %>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
 
     <!-- PAGINATION -->
     <div class="pagination">
